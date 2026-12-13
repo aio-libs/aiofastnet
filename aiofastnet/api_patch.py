@@ -2,8 +2,8 @@ from __future__ import annotations
 
 import asyncio
 import warnings
+from collections.abc import Callable
 from functools import partial
-from typing import Callable
 
 from .api_create_connection import create_connection
 from .api_create_datagram_endpoint import create_datagram_endpoint

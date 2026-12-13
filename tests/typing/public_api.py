@@ -1,9 +1,8 @@
 import asyncio
 import socket
 import ssl
-from typing import Any, BinaryIO, Callable, Optional
-
-from typing_extensions import assert_type
+from collections.abc import Callable
+from typing import Any, BinaryIO, assert_type
 
 import aiofastnet
 
@@ -112,4 +111,4 @@ async def check_public_api(
     assert_type(aiofastnet.aiofn_is_buffered_protocol(protocol), bool)
     assert_type(aiofastnet.Protocol(), aiofastnet.Protocol)
     assert_type(aiofastnet.Transport(), aiofastnet.Transport)
-    assert_type(aiofastnet.OPENSSL_DYN_LIBS, Optional[aiofastnet.OpenSSLDynLibs])
+    assert_type(aiofastnet.OPENSSL_DYN_LIBS, aiofastnet.OpenSSLDynLibs | None)

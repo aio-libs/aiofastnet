@@ -2,11 +2,10 @@ import asyncio
 import os
 import socket
 import ssl
-from collections.abc import Awaitable, Sequence
+from collections.abc import Awaitable, Callable, Sequence
 from typing import (
     Any,
     BinaryIO,
-    Callable,
     TypeVar,
 )
 from typing import (
