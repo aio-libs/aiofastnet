@@ -2,7 +2,6 @@ import asyncio
 import os
 import socket
 import ssl
-import sys
 import tempfile
 import threading
 from contextlib import contextmanager
@@ -118,9 +117,6 @@ async def test_ssl_membio_enabled(selector_loop, ssl_conn_type):
 
 
 async def test_write_huge_close(all_loops, conn_type):
-    if os.name == 'nt' and isinstance(asyncio.get_running_loop(), asyncio.ProactorEventLoop) and sys.version_info < (3, 11):
-        pytest.skip("ProactorEventLoop in 3.9 and 3.10 had issues with connection closing")
-
     payload = b"p" * (20*1024*1024)
 
     class ImpatientServerProtocol(asyncio.Protocol):

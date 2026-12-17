@@ -156,7 +156,7 @@ Install from PyPI:
 $ pip install aiofastnet
 ```
 
-`aiofastnet` requires Python 3.9 or greater.
+`aiofastnet` requires Python 3.11 or greater.
 
 For applications, the easiest way to enable `aiofastnet` is to use an event
 loop factory.

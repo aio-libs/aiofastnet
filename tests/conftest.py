@@ -1,7 +1,6 @@
 import asyncio
 import importlib
 import os
-import sys
 import warnings
 from importlib.metadata import version
 
@@ -55,13 +54,12 @@ def _platform_loop_factories():
             "asyncio_sel": _new_selector_event_loop,
             "asyncio_pro": asyncio.WindowsProactorEventLoopPolicy().new_event_loop,
         }
-        if sys.version_info >= (3, 10):
-            try:
-                winloop = importlib.import_module("winloop")
-            except ImportError:
-                pass
-            else:
-                factories["winloop"] = winloop.EventLoopPolicy().new_event_loop
+        try:
+            winloop = importlib.import_module("winloop")
+        except ImportError:
+            pass
+        else:
+            factories["winloop"] = winloop.EventLoopPolicy().new_event_loop
         return factories
 
     factories = {"asyncio": _new_selector_event_loop}
@@ -80,13 +78,12 @@ def _platform_loop_policies():
             "asyncio_sel": asyncio.WindowsSelectorEventLoopPolicy(),
             "asyncio_pro": asyncio.WindowsProactorEventLoopPolicy(),
         }
-        if sys.version_info >= (3, 10):
-            try:
-                winloop = importlib.import_module("winloop")
-            except ImportError:
-                pass
-            else:
-                policies["winloop"] = winloop.EventLoopPolicy()
+        try:
+            winloop = importlib.import_module("winloop")
+        except ImportError:
+            pass
+        else:
+            policies["winloop"] = winloop.EventLoopPolicy()
         return policies
 
     policies = {"asyncio": asyncio.DefaultEventLoopPolicy()}

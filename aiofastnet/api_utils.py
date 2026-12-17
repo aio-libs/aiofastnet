@@ -12,8 +12,9 @@ import socket
 import ssl
 import weakref
 from asyncio.trsock import TransportSocket
+from collections.abc import Callable
 from logging import getLogger
-from typing import Any, Callable
+from typing import Any
 
 from . import constants, openssl_compat
 from .constants import SSL_BIO_SIZE_DEFAULTS, SSL_TIMEOUT_DEFAULTS
