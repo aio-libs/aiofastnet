@@ -1,0 +1,16 @@
+line-length = 150
+target-version = "py311"
+
+[lint]
+ignore = [
+  "BLE001",
+  "C408",
+  "PLR1704",
+  "PYI026",
+  "S110",
+  "SIM102",
+  "SIM114",
+  "SIM117",
+  "UP024",
+  "UP031",
+]

@@ -2,6 +2,7 @@ graft examples
 graft benchmark
 graft tests
 
+include .ruff.toml
 include CHANGELOG.md
 
 recursive-include aiofastnet *.pxd *.pyx
