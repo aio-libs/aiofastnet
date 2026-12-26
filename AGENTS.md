@@ -9,7 +9,7 @@ Read README.md for project description.
   compatible with Python 3.11 unless newer-version behavior is explicitly
   guarded or skipped; for example, do not use APIs introduced in Python 3.12+.
 * Run `ruff check` after making changes. The configured line length is in
-  `pyproject.toml`. Do not use plain `flake8` for line-length validation unless
+  `.ruff.toml`. Do not use plain `flake8` for line-length validation unless
   it is explicitly configured with the same 150-column limit.
 * Keep `api_<api_name>.py` files structurally close to the corresponding
   `asyncio` implementation so upstream changes remain easy to merge.
