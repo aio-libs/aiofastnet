@@ -3,6 +3,7 @@ import sys
 
 from Cython.Build import cythonize
 from setuptools import Extension, setup
+import aiocapi
 
 vi = sys.version_info
 if vi < (3, 11):
@@ -53,7 +54,8 @@ def make_extension(name: str, sources: list[str]) -> Extension:
                      libraries=libs,
                      define_macros=macros,
                      extra_compile_args=extra_compile_args,
-                     extra_link_args=extra_link_args)
+                     extra_link_args=extra_link_args,
+                     include_dirs=[aiocapi.get_include()])
 
 
 extensions = [
@@ -73,6 +75,7 @@ extensions = [
     make_extension(
         "aiofastnet.ssl_transport",
         ["aiofastnet/ssl_transport.pyx"],
+
     ),
 ]
 

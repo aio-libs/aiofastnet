@@ -22,6 +22,7 @@ from cpython.object cimport PyObject
 from cpython.buffer cimport PyBUF_WRITE
 from cpython.memoryview cimport PyMemoryView_FromMemory
 from cpython.ref cimport Py_XDECREF
+cimport aiocapi
 
 from . import constants
 from .utils cimport (
@@ -41,6 +42,7 @@ from .transport cimport Protocol, SendFileRequest, Transport, WriteWatermarks, m
 from .openssl_compat import OPENSSL_DYN_LIBS, create_transport_context
 from .ssl_engine cimport SSLEngine, SSLError, ssl_error_name
 
+aiocapi.import_aiocapi()
 
 from .ssl_engine_fallback import SSLEngineFallback
 if OPENSSL_DYN_LIBS is not None:
@@ -684,7 +686,7 @@ cdef class SSLTransportBase(Transport):
             self._write_backlog_size += req.count
             self._maybe_pause_protocol()
 
-            req.waiter = self._loop.create_future()
+            req.waiter = aiocapi.Future_New(self._loop)
             return req.waiter
         except:
             self._handle_error('Fatal error on TLS transport')
