@@ -1,9 +1,9 @@
 import os
 import sys
 
+import aiocapi
 from Cython.Build import cythonize
 from setuptools import Extension, setup
-import aiocapi
 
 vi = sys.version_info
 if vi < (3, 11):
