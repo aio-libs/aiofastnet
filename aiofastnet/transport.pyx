@@ -32,7 +32,7 @@ from cpython.buffer cimport PyBUF_READ, PyBUF_WRITABLE
 from cpython.bytes cimport *
 from cpython.memoryview cimport PyMemoryView_FromMemory
 from cpython.pythread cimport PyThread_get_thread_ident
-
+from . cimport _aiocapi
 from . import constants
 from .utils cimport (
     AIOFN_MAX_IOVEC,
@@ -51,6 +51,7 @@ from .utils cimport (
     aiofn_writev,
 )
 
+_aiocapi.import_aiocapi()
 
 if sys.platform == "win32":
     import msvcrt
@@ -638,11 +639,11 @@ cdef class WritableTransport(FDTransport):
         for item in self._write_backlog:
             if isinstance(item, SendFileRequest):
                 request = <SendFileRequest>item
-                if request.waiter is not None and not request.waiter.done():
+                if request.waiter is not None and not _aiocapi.Future_Done(request.waiter):
                     if exc is None:
-                        request.waiter.cancel()
+                        _aiocapi.Future_CancelNoMessage(request.waiter)
                     else:
-                        request.waiter.set_exception(exc)
+                        _aiocapi.Future_SetException(request.waiter, exc)
 
         self._write_backlog.clear()
         self._write_backlog_size = 0
@@ -829,7 +830,7 @@ cdef class StreamTransport(WritableTransport):
 
             # I/O drivers never complete an operation from its initiating call,
             # so the waiter can be allocated after progress has been scheduled.
-            request.waiter = self._loop.create_future()
+            request.waiter = _aiocapi.Future_New(self._loop)
             return request.waiter
         except:
             self._handle_error('Fatal sendfile error on transport')
@@ -1015,8 +1016,8 @@ cdef class StreamTransport(WritableTransport):
         cdef bint all_sent = self._try_sendfile(sendfile_req)
         if all_sent:
             self._write_backlog.popleft()
-            if not sendfile_req.waiter.done():
-                sendfile_req.waiter.set_result(None)
+            if not _aiocapi.Future_Done(sendfile_req.waiter):
+                _aiocapi.Future_SetResult(sendfile_req.waiter, None)
 
         self._write_backlog_size -= <Py_ssize_t>(orig_req_size - sendfile_req.count)
 

@@ -73,6 +73,7 @@ extensions = [
     make_extension(
         "aiofastnet.ssl_transport",
         ["aiofastnet/ssl_transport.pyx"],
+
     ),
 ]
 
