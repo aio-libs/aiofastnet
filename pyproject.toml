@@ -26,7 +26,7 @@ classifiers = [
 ]
 
 [build-system]
-requires = ["setuptools >= 78.0", "wheel", "Cython >= 3.3", "aiocapi>=0.1.1"]
+requires = ["setuptools >= 78.0", "wheel", "Cython >= 3.3"]
 build-backend = "setuptools.build_meta"
 
 [project.urls]

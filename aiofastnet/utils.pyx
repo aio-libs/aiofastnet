@@ -13,9 +13,9 @@ from cpython.ref cimport Py_XDECREF
 from cpython.unicode cimport PyUnicode_AsUTF8
 from libc cimport errno
 from .constants import EXC_INFO_ATTR
-cimport aiocapi
+from . cimport _aiocapi
 
-aiocapi.import_aiocapi()
+_aiocapi.import_aiocapi()
 
 
 class DNSLookupRequired(ValueError):
@@ -612,9 +612,9 @@ cdef Py_ssize_t aiofn_writev(
 
 
 cpdef aiofn_set_result_unless_cancelled(fut, result):
-    if aiocapi.Future_Cancelled(fut):
+    if _aiocapi.Future_Cancelled(fut):
         return
-    aiocapi.Future_SetResult(fut, result)
+    _aiocapi.Future_SetResult(fut, result)
 
 
 

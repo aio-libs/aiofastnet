@@ -1,7 +1,6 @@
 import os
 import sys
 
-import aiocapi
 from Cython.Build import cythonize
 from setuptools import Extension, setup
 
@@ -54,8 +53,7 @@ def make_extension(name: str, sources: list[str]) -> Extension:
                      libraries=libs,
                      define_macros=macros,
                      extra_compile_args=extra_compile_args,
-                     extra_link_args=extra_link_args,
-                     include_dirs=[aiocapi.get_include()])
+                     extra_link_args=extra_link_args)
 
 
 extensions = [
